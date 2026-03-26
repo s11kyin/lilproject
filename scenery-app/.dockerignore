@@ -1,0 +1,13 @@
+# Ignore python cache
+__pycache__/
+*.pyc
+
+# Ignore local environment/git files
+.git
+.env
+.venv
+node_modules/
+
+# Ignore your own notes/logs
+*.log
+notes.txt
