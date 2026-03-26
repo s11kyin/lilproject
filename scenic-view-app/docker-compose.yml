@@ -1,0 +1,63 @@
+# ==============================================
+# DOCKER COMPOSE FILE
+# Defines multiple services that work together
+# ==============================================
+
+# Version of compose file format (optional in newer Docker)
+version: "3.8"
+
+# SERVICES: Each service = one container
+services:
+  
+  # ---------------------------------------------
+  # SERVICE 1: Our Flask Web Application
+  # ---------------------------------------------
+  web:
+    # Build from Dockerfile in current directory
+    build: .
+    
+    # Override the default CMD to use Redis version
+    command: python app_with_redis.py
+    
+    # Port mapping: HOST:CONTAINER
+    ports:
+      - "5000:5000"
+    
+    # Environment variables passed to the container
+    environment:
+      - REDIS_HOST=redis
+      - FLASK_DEBUG=1
+    
+    # Wait for Redis to start first
+    depends_on:
+      - redis
+    
+    # Mount current directory for live code reloading (development)
+    volumes:
+      - .:/app
+    
+    # Restart if it crashes
+    restart: unless-stopped
+
+  # ---------------------------------------------
+  # SERVICE 2: Redis Database
+  # ---------------------------------------------
+  redis:
+    # Use official Redis image from Docker Hub
+    image: redis:7-alpine
+    
+    # Persist data even if container restarts
+    volumes:
+      - redis_data:/data
+    
+    # Redis default port (optional, for external access)
+    ports:
+      - "6379:6379"
+    
+    restart: unless-stopped
+
+# VOLUMES: Persistent storage that survives container restarts
+volumes:
+  redis_data:
+    # Docker manages this volume
+    driver: local

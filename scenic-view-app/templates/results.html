@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scenic Views - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Results for {{ username }}</h1>
+        
+        <div class="results-box">
+            <p>Total votes: <strong>{{ total }}</strong></p>
+            <p class="likes">Likes: <strong>{{ likes }}</strong></p>
+            <p class="dislikes">Dislikes: <strong>{{ dislikes }}</strong></p>
+        </div>
+        
+        <div class="actions">
+            <a href="{{ url_for('gallery') }}" class="btn">Back to Gallery</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Start Over</a>
+        </div>
+    </div>
+</body>
+</html>

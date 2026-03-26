@@ -1,0 +1,44 @@
+# ===========================================
+# .dockerignore - Files to exclude from image
+# ===========================================
+
+# Git
+.git
+.gitignore
+
+# Python cache & virtual environments
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+env
+
+# IDE settings
+.vscode
+.idea
+*.swp
+
+# Docker files (no need to copy these INTO the image)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+README.md
+docs/
+
+# Environment files with secrets!
+.env
+.env.local
+*.env
+
+# Testing
+tests/
+*.test.py
+.pytest_cache
+.coverage
+
+# OS files
+.DS_Store
+Thumbs.db

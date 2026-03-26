@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scenic Views - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Scenic Views</h1>
+        <p>Rate beautiful scenic pictures!</p>
+        
+        <form method="POST" class="login-form">
+            <label for="username">Enter your username:</label>
+            <input type="text" id="username" name="username" required placeholder="Your name">
+            
+            <label for="pic_count">How many pictures? (5-10):</label>
+            <input type="number" id="pic_count" name="pic_count" min="5" max="10" value="5">
+            
+            <button type="submit">Start Viewing</button>
+        </form>
+    </div>
+</body>
+</html>

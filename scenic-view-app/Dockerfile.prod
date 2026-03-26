@@ -1,0 +1,76 @@
+# ================================================
+# MULTI-STAGE DOCKERFILE FOR PRODUCTION
+# Creates a smaller, more secure image
+# ================================================
+
+# ------------------------------------------------
+# STAGE 1: BUILDER
+# Install dependencies in a temporary image
+# ------------------------------------------------
+FROM python:3.11-slim AS builder
+
+# Set working directory
+WORKDIR /app
+
+# Install build dependencies (if needed for compiling packages)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy and install Python dependencies
+COPY requirements.txt .
+
+# Install to a specific directory we can copy later
+# --user installs to /root/.local
+RUN pip install --user --no-cache-dir -r requirements.txt
+
+
+# ------------------------------------------------
+# STAGE 2: PRODUCTION
+# Minimal image with only runtime requirements
+# ------------------------------------------------
+FROM python:3.11-slim AS production
+
+# Create non-root user for security
+# (Don't run as root in production!)
+RUN useradd --create-home appuser
+
+# Set working directory
+WORKDIR /app
+
+# Copy ONLY the installed packages from builder stage
+# This excludes pip cache, build tools, etc.
+COPY --from=builder /root/.local /home/appuser/.local
+
+# Make sure scripts in .local are usable
+ENV PATH=/home/appuser/.local/bin:$PATH
+
+# Copy application code
+COPY --chown=appuser:appuser . .
+
+# Switch to non-root user
+USER appuser
+
+# Document the port
+EXPOSE 5000
+
+# Use gunicorn for production (more robust than Flask dev server)
+# Install it in requirements.txt or here
+CMD ["python", "app_with_redis.py"]
+
+
+# ------------------------------------------------
+# STAGE 3: DEVELOPMENT (optional, for reference)
+# Full development environment
+# ------------------------------------------------
+FROM python:3.11-slim AS development
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Dev server with hot reload
+CMD ["python", "app_with_redis.py"]

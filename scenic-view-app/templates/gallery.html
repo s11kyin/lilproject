@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scenic Views - Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hello, {{ username }}!</h1>
+            <p>Vote on each picture: Do you like it?</p>
+            <a href="{{ url_for('results') }}" class="btn">View Results</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+        </div>
+        
+        <div class="gallery">
+            {% for image in images %}
+            <div class="image-card">
+                <img src="{{ image.url }}" alt="{{ image.name }}">
+                <h3>{{ image.name }}</h3>
+                
+                <div class="vote-buttons">
+                    {% if votes.get(image.id|string) == 'like' %}
+                        <span class="voted">You liked this!</span>
+                    {% elif votes.get(image.id|string) == 'dislike' %}
+                        <span class="voted">You disliked this</span>
+                    {% else %}
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="image_id" value="{{ image.id }}">
+                            <button type="submit" name="vote" value="like" class="btn btn-like">Like</button>
+                            <button type="submit" name="vote" value="dislike" class="btn btn-dislike">Dislike</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
