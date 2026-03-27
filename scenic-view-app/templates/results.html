@@ -3,21 +3,39 @@
 <head>
     <title>Scenic Views - Results</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 class="nav-title"><i class="fas fa-mountain"></i> Scenic Views</h2>
+            <div class="nav-links">
+                <a href="{{ url_for('gallery') }}" class="nav-link"><i class="fas fa-images"></i> Gallery</a>
+                <a href="{{ url_for('logout') }}" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
     <div class="container">
         <h1>Results for {{ username }}</h1>
         
         <div class="results-box">
             <p>Total votes: <strong>{{ total }}</strong></p>
-            <p class="likes">Likes: <strong>{{ likes }}</strong></p>
-            <p class="dislikes">Dislikes: <strong>{{ dislikes }}</strong></p>
+            <p class="likes"><i class="fas fa-heart"></i> Likes: <strong>{{ likes }}</strong></p>
+            <p class="dislikes"><i class="fas fa-thumbs-down"></i> Dislikes: <strong>{{ dislikes }}</strong></p>
+            <div class="chart">
+                <div class="chart-bar likes-bar" style="width: {{ (likes / total * 100)|round }}%;">{{ likes }}</div>
+                <div class="chart-bar dislikes-bar" style="width: {{ (dislikes / total * 100)|round }}%;">{{ dislikes }}</div>
+            </div>
         </div>
         
         <div class="actions">
-            <a href="{{ url_for('gallery') }}" class="btn">Back to Gallery</a>
-            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Start Over</a>
+            <a href="{{ url_for('gallery') }}" class="btn"><i class="fas fa-arrow-left"></i> Back to Gallery</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary"><i class="fas fa-redo"></i> Start Over</a>
         </div>
     </div>
+    <footer class="footer">
+        <p>&copy; 2026 Scenic Views App by s10pad. Built with Flask and Docker. Enjoy the beauty of nature! <i class="fas fa-leaf"></i></p>
+    </footer>
 </body>
 </html>

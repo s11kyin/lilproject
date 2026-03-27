@@ -3,32 +3,45 @@
 <head>
     <title>Scenic Views - Gallery</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 class="nav-title"><i class="fas fa-mountain"></i> Scenic Views</h2>
+            <div class="nav-links">
+                <a href="{{ url_for('results') }}" class="nav-link"><i class="fas fa-chart-bar"></i> Results</a>
+                <a href="{{ url_for('logout') }}" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
     <div class="container">
         <div class="header">
             <h1>Hello, {{ username }}!</h1>
             <p>Vote on each picture: Do you like it?</p>
-            <a href="{{ url_for('results') }}" class="btn">View Results</a>
-            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ (votes|length / images|length * 100)|round }}%;"></div>
+                <span class="progress-text">{{ votes|length }} / {{ images|length }} voted</span>
+            </div>
         </div>
         
         <div class="gallery">
             {% for image in images %}
-            <div class="image-card">
-                <img src="{{ image.url }}" alt="{{ image.name }}">
+            <div class="image-card animate-fade-in">
+                <img src="{{ image.url }}" alt="Beautiful scenic view: {{ image.name }}" loading="lazy">
                 <h3>{{ image.name }}</h3>
                 
                 <div class="vote-buttons">
                     {% if votes.get(image.id|string) == 'like' %}
-                        <span class="voted">You liked this!</span>
+                        <span class="voted"><i class="fas fa-heart"></i> You liked this!</span>
                     {% elif votes.get(image.id|string) == 'dislike' %}
-                        <span class="voted">You disliked this</span>
+                        <span class="voted"><i class="fas fa-thumbs-down"></i> You disliked this</span>
                     {% else %}
                         <form method="POST" style="display: inline;">
                             <input type="hidden" name="image_id" value="{{ image.id }}">
-                            <button type="submit" name="vote" value="like" class="btn btn-like">Like</button>
-                            <button type="submit" name="vote" value="dislike" class="btn btn-dislike">Dislike</button>
+                            <button type="submit" name="vote" value="like" class="btn btn-like" title="Like this image"><i class="fas fa-heart"></i> Like</button>
+                            <button type="submit" name="vote" value="dislike" class="btn btn-dislike" title="Dislike this image"><i class="fas fa-thumbs-down"></i> Dislike</button>
                         </form>
                     {% endif %}
                 </div>
@@ -36,5 +49,8 @@
             {% endfor %}
         </div>
     </div>
+    <footer class="footer">
+        <p>&copy; 2026 Scenic Views App by s10pad. Built with Flask and Docker. Enjoy the beauty of nature!</p>
+    </footer>
 </body>
 </html>

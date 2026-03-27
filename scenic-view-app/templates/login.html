@@ -1,23 +1,177 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Scenic Views - Login</title>
+    <title>Scenic Views - Discover Nature's Beauty</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 184, 217, 0.1));
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,217,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .hero-title {
+            font-size: 3rem;
+            color: #00d9ff;
+            text-shadow: 0 0 20px rgba(0,217,255,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0,217,255,0.5); }
+            to { text-shadow: 0 0 30px rgba(0,217,255,0.8), 0 0 40px rgba(0,217,255,0.6); }
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,217,255,0.3);
+        }
+        .feature i {
+            font-size: 2rem;
+            color: #00d9ff;
+            margin-bottom: 10px;
+        }
+        .sample-images {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .sample-img {
+            width: 100px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .sample-img:hover {
+            transform: scale(1.1);
+        }
+    </style>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 class="nav-title"><i class="fas fa-mountain"></i> Scenic Views</h2>
+            <div class="nav-links">
+                <a href="#" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+            </div>
+        </div>
+    </nav>
     <div class="container">
-        <h1>Welcome to Scenic Views</h1>
-        <p>Rate beautiful scenic pictures!</p>
+        <div class="hero-section">
+            <h1 class="hero-title">Discover Nature's Beauty</h1>
+            <p class="hero-subtitle">Rate stunning scenic images and share your appreciation for the world's most breathtaking landscapes</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-images"></i>
+                    <h3>Curated Images</h3>
+                    <p>Hand-picked scenic views from around the world</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Easy Voting</h3>
+                    <p>Simple like/dislike system to express your preferences</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Instant Results</h3>
+                    <p>See your voting patterns and discover trends</p>
+                </div>
+            </div>
+            
+            <div class="sample-images">
+                <img src="https://picsum.photos/seed/1/100/70" alt="Sample scenic view" class="sample-img">
+                <img src="https://picsum.photos/seed/2/100/70" alt="Sample scenic view" class="sample-img">
+                <img src="https://picsum.photos/seed/3/100/70" alt="Sample scenic view" class="sample-img">
+                <img src="https://picsum.photos/seed/4/100/70" alt="Sample scenic view" class="sample-img">
+                <img src="https://picsum.photos/seed/5/100/70" alt="Sample scenic view" class="sample-img">
+            </div>
+        </div>
         
-        <form method="POST" class="login-form">
+        <form method="POST" class="login-form" id="loginForm">
+            <h2><i class="fas fa-user-circle"></i> Get Started</h2>
             <label for="username">Enter your username:</label>
-            <input type="text" id="username" name="username" required placeholder="Your name">
+            <input type="text" id="username" name="username" required placeholder="Your name" aria-describedby="username-help">
+            <small id="username-help" class="form-help">This will be used to personalize your experience.</small>
             
             <label for="pic_count">How many pictures? (5-10):</label>
-            <input type="number" id="pic_count" name="pic_count" min="5" max="10" value="5">
+            <input type="number" id="pic_count" name="pic_count" min="5" max="10" value="5" aria-describedby="pic-count-help">
+            <small id="pic-count-help" class="form-help">Choose between 5 to 10 images to rate.</small>
             
-            <button type="submit">Start Viewing</button>
+            <button type="submit" class="btn btn-primary" id="startBtn"><i class="fas fa-play"></i> Start Exploring</button>
         </form>
     </div>
+    <footer class="footer">
+        <p>&copy; 2026 Scenic Views App by s10pad. Built with Flask and Docker. Enjoy the beauty of nature!</p>
+    </footer>
+    
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const startBtn = document.getElementById('startBtn');
+            
+            // Form validation
+            form.addEventListener('submit', function(e) {
+                const username = document.getElementById('username').value.trim();
+                if (!username) {
+                    e.preventDefault();
+                    alert('Please enter a username!');
+                    return;
+                }
+                startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                startBtn.disabled = true;
+            });
+            
+            // Animate sample images on load
+            const sampleImgs = document.querySelectorAll('.sample-img');
+            sampleImgs.forEach((img, index) => {
+                img.style.animationDelay = `${index * 0.2}s`;
+                img.classList.add('animate-fade-in');
+            });
+        });
+    </script>
 </body>
 </html>

@@ -5,11 +5,98 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #16213e 75%, #1a1a2e 100%), url('https://picsum.photos/1920/1080?random=1') no-repeat center center fixed;
+    background-size: cover;
     min-height: 100vh;
     color: #fff;
     padding: 20px;
+    padding-top: 80px; /* Space for navbar */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,217,255,0.3);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-title {
+    color: #00d9ff;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px rgba(0,217,255,0.5);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,217,255,0.2), rgba(255,119,198,0.2));
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+}
+
+.nav-link:hover {
+    color: #00d9ff;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background: linear-gradient(45deg, rgba(0,217,255,0.3), rgba(255,119,198,0.3));
+    color: #00d9ff;
 }
 
 .container {
@@ -21,6 +108,7 @@ h1 {
     text-align: center;
     margin-bottom: 10px;
     color: #00d9ff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
 .header {
@@ -32,65 +120,179 @@ h1 {
     margin-bottom: 15px;
 }
 
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    height: 30px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00d9ff, #ff77c6, #78dbff, #00d9ff);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease infinite;
+    transition: width 0.5s ease;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
 /* Login Form */
 .login-form {
     max-width: 400px;
     margin: 40px auto;
     background: rgba(255, 255, 255, 0.1);
     padding: 30px;
-    border-radius: 10px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,217,255,0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
 }
 
 .login-form label {
     display: block;
     margin-bottom: 5px;
     margin-top: 15px;
+    font-weight: bold;
 }
 
 .login-form input {
     width: 100%;
     padding: 12px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
 }
 
 .login-form button {
     width: 100%;
     margin-top: 20px;
+    padding: 12px;
+    background: linear-gradient(45deg, #00d9ff, #00b8d9);
+    color: #1a1a2e;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,217,255,0.4);
+}
+
+.form-help {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-top: 5px;
 }
 
 /* Buttons */
 .btn {
     display: inline-block;
-    padding: 10px 20px;
-    background: #00d9ff;
+    padding: 12px 24px;
+    background: linear-gradient(45deg, #00d9ff, #00b8d9);
     color: #1a1a2e;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 25px;
     border: none;
     cursor: pointer;
     font-size: 16px;
     font-weight: bold;
     margin: 5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
 }
 
 .btn:hover {
-    background: #00b8d9;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,217,255,0.4);
+    background: linear-gradient(45deg, #00b8d9, #0097b3);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,217,255,0.4);
 }
 
 .btn-secondary {
-    background: #666;
+    background: linear-gradient(45deg, #666, #888);
     color: #fff;
 }
 
+.btn-primary {
+    background: linear-gradient(45deg, #00d9ff, #00b8d9);
+}
+
 .btn-like {
-    background: #4CAF50;
+    background: linear-gradient(45deg, #4CAF50, #45a049);
     color: white;
 }
 
 .btn-dislike {
-    background: #f44336;
+    background: linear-gradient(45deg, #f44336, #d32f2f);
     color: white;
 }
 
@@ -104,20 +306,57 @@ h1 {
 
 .image-card {
     background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+    border-radius: 15px;
     overflow: hidden;
     text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.image-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,217,255,0.1), rgba(255,119,198,0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.image-card:hover::before {
+    opacity: 1;
+}
+
+.image-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0,217,255,0.3);
+}
+
+.image-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
 }
 
 .image-card img {
     width: 100%;
     height: 200px;
     object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.image-card:hover img {
+    transform: scale(1.05);
 }
 
 .image-card h3 {
     padding: 10px;
     color: #00d9ff;
+    font-size: 1.1rem;
 }
 
 .vote-buttons {
@@ -127,16 +366,44 @@ h1 {
 .voted {
     color: #aaa;
     font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* Results */
 .results-box {
-    max-width: 400px;
+    max-width: 500px;
     margin: 30px auto;
     background: rgba(255, 255, 255, 0.1);
     padding: 30px;
-    border-radius: 10px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.results-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, rgba(0,217,255,0.1), rgba(255,119,198,0.1), rgba(120,219,255,0.1), rgba(0,217,255,0.1));
+    animation: rotate 10s linear infinite;
+    opacity: 0.5;
 }
 
 .results-box p {
@@ -152,7 +419,63 @@ h1 {
     color: #f44336;
 }
 
+.chart {
+    display: flex;
+    margin-top: 20px;
+    height: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    transition: width 1s ease;
+}
+
+.likes-bar {
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+}
+
+.dislikes-bar {
+    background: linear-gradient(90deg, #f44336, #d32f2f);
+}
+
 .actions {
     text-align: center;
     margin-top: 20px;
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    border-top: 1px solid rgba(0,217,255,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .login-form {
+        margin: 20px;
+        padding: 20px;
+    }
 }
